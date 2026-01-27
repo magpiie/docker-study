@@ -1,0 +1,10 @@
+services:
+  # nginx 웹서버 - 프론트엔드 + API 프록시
+  web:
+    image: nginx:alpine
+    container_name: study-nginx
+    ports:
+      - "8080:80" # 호스트:컨테이너 - localhost:8080으로 접속
+    volumes:
+      - D:/project/STUDY/docker-compose/html:/usr/share/nginx/html:ro # 정적 파일
+    restart: unless-stopped
