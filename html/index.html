@@ -10,10 +10,92 @@
         margin: 40px auto;
         padding: 0 20px;
       }
+      .btn {
+        background: #4a90d9;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #357abd;
+      }
+      .btn:disabled {
+        background: #999;
+        cursor: not-allowed;
+      }
+      .result-box {
+        margin-top: 20px;
+        padding: 16px;
+        background: #1e1e1e;
+        color: #d4d4d4;
+        border-radius: 8px;
+        overflow-x: auto;
+        min-height: 100px;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 14px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .loading {
+        color: #ffd700;
+      }
+      .error {
+        color: #ff6b6b;
+      }
+      .success {
+        color: #98c379;
+      }
     </style>
   </head>
   <body>
     <h1>Docker Desktop + Docker Compose</h1>
     <p>nginx에서 HTML이 정상적으로 출력됩니다.</p>
+
+    <hr />
+
+    <h2>API 테스트</h2>
+    <button class="btn" onclick="fetchErrors()">에러 코드 조회</button>
+
+    <pre id="result" class="result-box">
+버튼을 클릭하면 결과가 여기에 표시됩니다.</pre
+    >
+
+    <script>
+      /**
+       * 에러 코드 목록 조회 API 호출
+       * - /api/errors는 nginx가 백엔드(docker-study-be:8082)로 프록시
+       * - CORS 문제 없이 같은 origin에서 호출 가능
+       */
+      async function fetchErrors() {
+        const resultEl = document.getElementById("result");
+        const btn = document.querySelector(".btn");
+
+        // 로딩 상태
+        btn.disabled = true;
+        resultEl.className = "result-box loading";
+        resultEl.textContent = "요청 중...";
+
+        try {
+          // nginx proxy_pass로 백엔드 연결 (nginx.conf 참조)
+          const res = await fetch("/api/errors");
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+          }
+
+          const data = await res.json();
+          resultEl.className = "result-box success";
+          resultEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          resultEl.className = "result-box error";
+          resultEl.textContent = `에러 발생: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    </script>
   </body>
 </html>
