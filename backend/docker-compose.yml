@@ -1,0 +1,11 @@
+services:
+  # Spring Boot 백엔드
+  docker-study-be:
+    container_name: docker-study-be
+    ports:
+      - "8081:8082" # 호스트:컨테이너 - 직접 접근 시 localhost:8081
+    build:
+      context: .
+      dockerfile: dockerfile
+    environment:
+      - ENV=local
