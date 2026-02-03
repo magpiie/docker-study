@@ -9,3 +9,10 @@ services:
       dockerfile: dockerfile
     environment:
       - ENV=local
+    networks:
+      - study-network
+
+# 외부 네트워크 사용 (docker network create study-network 로 먼저 생성 필요)
+networks:
+  study-network:
+    external: true
