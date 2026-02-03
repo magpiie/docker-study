@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Volume Study</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #0066cc; }
+        .volume-type { margin: 20px 0; padding: 15px; border-left: 4px solid #0066cc; background: #f9f9f9; }
+        .volume-type h3 { margin-top: 0; }
+        code { background: #e8e8e8; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Docker Volume Study</h1>
+        <p>This page is served via <strong>Bind Mount</strong></p>
+
+        <div class="volume-type">
+            <h3>1. Bind Mount</h3>
+            <p>Host path directly mounted to container</p>
+            <code>./html:/usr/share/nginx/html:ro</code>
+        </div>
+
+        <div class="volume-type">
+            <h3>2. Named Volume</h3>
+            <p>Docker-managed persistent storage</p>
+            <code>nginx-logs:/var/log/nginx</code>
+        </div>
+
+        <div class="volume-type">
+            <h3>3. tmpfs</h3>
+            <p>Memory-based, volatile storage</p>
+            <code>tmpfs: /tmp:size=100M</code>
+        </div>
+    </div>
+</body>
+</html>
