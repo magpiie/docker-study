@@ -3,6 +3,8 @@ services:
   volume-study:
     image: nginx:alpine
     container_name: volume-study
+    # 심볼릭 링크 제거 후 nginx 실행 (실제 파일로 로그 저장)
+    command: sh -c "rm -f /var/log/nginx/access.log /var/log/nginx/error.log && nginx -g 'daemon off;'"
     ports:
       - "8082:80"
     volumes:
